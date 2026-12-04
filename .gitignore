@@ -1,0 +1,15 @@
+# Gizli / hassas dosyalar - ASLA repoya push edilmemeli
+.env
+.streamlit/secrets.toml
+figure/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ortam / IDE
+.venv/
+venv/
+.vscode/
+.idea/

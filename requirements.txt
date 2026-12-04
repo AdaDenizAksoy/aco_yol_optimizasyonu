@@ -1,0 +1,10 @@
+streamlit>=1.32
+streamlit-folium>=0.20
+folium>=0.15
+googlemaps>=4.10
+requests>=2.31
+numpy>=1.26
+pandas>=2.1
+python-dotenv>=1.0
+matplotlib>=3.8
+jupyter>=1.0
