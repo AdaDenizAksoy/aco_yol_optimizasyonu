@@ -65,6 +65,7 @@ aco_yol_optimizasyonu/
 ## Kurulum
 
 1. **Bağımlılıkları kurun:**
+
    ```bash
    pip install -r requirements.txt
    ```
@@ -103,25 +104,45 @@ streamlit run app.py
 `data/` klasörüne cache'lenecektir; sonraki çalıştırmalarda bu cache kullanılır, API tekrar çağrılmaz.
 
 Adım adım analiz ve açıklamalar için:
+
 ```bash
 jupyter notebook notebook.ipynb
 ```
 
 ## Parametrelerin Sonuca Etkisi
 
-| Parametre | Artarsa ne olur? | Azalırsa ne olur? |
-|---|---|---|
-| **α (feromon ağırlığı)** | Karıncalar geçmişte iyi bulunan rotaları daha çok taklit eder; yakınsama hızlanır ama erken bir yerel optimumda sıkışma riski artar | Feromonun etkisi azalır, seçim daha çok rastgeleleşir |
-| **β (sezgisel ağırlık)** | Karıncalar daha "açgözlü" davranır, en yakın/hızlı noktaya yönelir; keşif azalır | Karıncalar daha rastgele gezer, keşif artar ama yakınsama yavaşlar |
-| **ρ (buharlaşma oranı)** | Eski feromon izleri çabuk silinir, algoritma daha çok keşif yapar ama öğrenilen bilgi çabuk unutulur | Feromon izleri uzun süre kalır, algoritma erken bulunan rotalarda sıkışabilir |
-| **Q (biriktirme katsayısı)** | Kısa turların bıraktığı feromon farkı büyür, iyi rotalar daha hızlı öne çıkar | Feromon farkları küçülür, etkisi α/β'ya göre azalır |
-| **Karınca sayısı** | Her iterasyonda daha çok rota denenir, daha iyi çözüm bulma şansı artar ama hesaplama süresi uzar | Daha az rota denenir, sonuç daha kararsız olabilir |
-| **İterasyon sayısı** | Algoritmanın yakınsaması için daha fazla şans; genelde daha iyi (ya da aynı) sonuç | Algoritma erken durur, yakınsama tamamlanmamış olabilir |
+| Parametre                    | Artarsa ne olur?                                                                                                                    | Azalırsa ne olur?                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **α (feromon ağırlığı)**     | Karıncalar geçmişte iyi bulunan rotaları daha çok taklit eder; yakınsama hızlanır ama erken bir yerel optimumda sıkışma riski artar | Feromonun etkisi azalır, seçim daha çok rastgeleleşir                         |
+| **β (sezgisel ağırlık)**     | Karıncalar daha "açgözlü" davranır, en yakın/hızlı noktaya yönelir; keşif azalır                                                    | Karıncalar daha rastgele gezer, keşif artar ama yakınsama yavaşlar            |
+| **ρ (buharlaşma oranı)**     | Eski feromon izleri çabuk silinir, algoritma daha çok keşif yapar ama öğrenilen bilgi çabuk unutulur                                | Feromon izleri uzun süre kalır, algoritma erken bulunan rotalarda sıkışabilir |
+| **Q (biriktirme katsayısı)** | Kısa turların bıraktığı feromon farkı büyür, iyi rotalar daha hızlı öne çıkar                                                       | Feromon farkları küçülür, etkisi α/β'ya göre azalır                           |
+| **Karınca sayısı**           | Her iterasyonda daha çok rota denenir, daha iyi çözüm bulma şansı artar ama hesaplama süresi uzar                                   | Daha az rota denenir, sonuç daha kararsız olabilir                            |
+| **İterasyon sayısı**         | Algoritmanın yakınsaması için daha fazla şans; genelde daha iyi (ya da aynı) sonuç                                                  | Algoritma erken durur, yakınsama tamamlanmamış olabilir                       |
 
 ## Ekran Görüntüleri
 
-> Aşağıdaki görselleri `streamlit run app.py` çalıştırdıktan sonra kendi ekranınızdan alıp buraya ekleyin.
+**Ana ekran** — depo/mahalle tablosu ve sidebar'daki parametreler:
 
-- **Ana ekran / parametre girişi:** `(ekran görüntüsü buraya)`
-- **Rota haritası:** `(ekran görüntüsü buraya)`
-- **İterasyon-maliyet grafiği:** `(ekran görüntüsü buraya)`
+![Ana ekran](screenshots/01_ana_ekran.png)
+
+**Süreye göre optimizasyon sonucu** (varsayılan parametreler: 20 karınca, 100 iterasyon, α=1.00, β=3.00, ρ=0.30):
+
+![Süreye göre sonuç](screenshots/02_sonuc_sureye_gore.png)
+
+**Süreye göre: rota haritası (detay) ve yakınsama grafiği:**
+
+![Süreye göre harita ve grafik](screenshots/03_harita_grafik_sureye_gore.png)
+
+**Mesafeye göre optimizasyon sonucu** (aynı varsayılan parametrelerle) — dikkat: toplam süre süreye-göre
+sonuçtan daha yüksek çıkıyor çünkü algoritma artık süreyi değil mesafeyi minimize ediyor:
+
+![Mesafeye göre sonuç](screenshots/04_sonuc_mesafeye_gore.png)
+
+**Farklı parametrelerle sonuç** (55 karınca, 320 iterasyon, α=2.10, β=3.80, ρ=0.45, mesafeye göre):
+
+![Farklı parametrelerle sonuç](screenshots/05_sonuc_farkli_parametre.png)
+
+**Farklı parametrelerle rota haritası ve yakınsama grafiği:**
+
+![Farklı parametrelerle harita ve grafik](screenshots/06_harita_grafik_farkli_parametre.png)
